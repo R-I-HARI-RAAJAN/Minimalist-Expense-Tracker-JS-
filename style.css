@@ -1,0 +1,158 @@
+/* --- Global Variables and Base Styling --- */
+:root {
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --card-bg: #fff;
+    --primary-color: #007bff;
+    --positive-color: #2ecc71;
+    --negative-color: #e74c3c;
+    --border-color: #ddd;
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --border-color: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* --- Header and Dark Mode Toggle --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#dark-mode-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    transition: background-color 0.3s;
+}
+
+#dark-mode-toggle:hover {
+    background: var(--border-color);
+}
+
+/* --- Summary Cards --- */
+.summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.balance-card, .income-card, .expense-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.positive { color: var(--positive-color); }
+.negative { color: var(--negative-color); }
+
+/* --- Form Styling --- */
+.transaction-form-section {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+#transaction-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+#transaction-form button {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+#transaction-form button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Data Sections (Chart and History) --- */
+.data-sections {
+    display: flex;
+    gap: 20px;
+}
+
+.chart-section, .history-section {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    border: 1px solid var(--border-color);
+}
+
+.chart-container {
+    height: 250px; /* Set a height for the chart to render properly */
+    width: 100%;
+}
+
+/* --- History List --- */
+#history-list {
+    list-style: none;
+    padding: 0;
+}
+
+#history-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#history-list li:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 600px) {
+    .summary, .data-sections {
+        flex-direction: column;
+    }
+}
